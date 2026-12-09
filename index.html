@@ -1,0 +1,1152 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Academy — Learn. Grow. Succeed.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A1A1A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#333333',
+        'on-secondary': '#FFFFFF',
+        'accent': '#FF6B35',
+        'on-accent': '#1A1A1A',
+        'accent-container': '#FFEDE8',
+        'on-accent-container': '#390C00',
+        'accent-strong': '#CE4914',
+        'on-accent-strong': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#333333',
+        'surface-container': '#F5F5F5',
+        'surface-container-high': '#E2E2E2',
+        'outline': '#767777',
+        'outline-variant': '#E2E2E2',
+        'success': '#1B7A43',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <!-- 1. Floating Navigation Bar -->
+  <header id="floating-nav-wrap" class="fixed top-6 left-0 right-0 z-50 px-page-margin pointer-events-none">
+    <nav id="floating-nav" aria-label="Primary Navigation" class="pointer-events-auto max-w-7xl mx-auto rounded-full bg-primary text-on-primary px-gutter-lg py-3 shadow-[0_12px_32px_rgba(26,26,26,0.18)] flex items-center justify-between gap-gutter-md transition-transform duration-card-hover ease-card-hover">
+      <a href="#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-full">
+        <span class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        </span>
+        <span class="font-headline text-title-md text-on-primary whitespace-nowrap" data-design-text-token="title-md">Prime Academy</span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-gutter-lg">
+        <li><a href="#home" class="nav-link font-body text-label-md text-accent transition-colors duration-state-change" data-design-text-token="label-md">Home</a></li>
+        <li><a href="#about" class="nav-link font-body text-label-md text-on-primary/85 hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">About Us</a></li>
+        <li><a href="#courses" class="nav-link font-body text-label-md text-on-primary/85 hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">Courses</a></li>
+        <li><a href="#results" class="nav-link font-body text-label-md text-on-primary/85 hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">Results</a></li>
+        <li><a href="#testimonials" class="nav-link font-body text-label-md text-on-primary/85 hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">Testimonials</a></li>
+        <li><a href="#contact" class="nav-link font-body text-label-md text-on-primary/85 hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-with-icon -->
+        <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-body text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Join Our Classes</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-on-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden pointer-events-auto max-w-7xl mx-auto mt-2 rounded-lg bg-primary text-on-primary p-gutter-lg shadow-[0_12px_32px_rgba(26,26,26,0.22)]">
+      <ul class="flex flex-col gap-gutter-md mb-gutter-md">
+        <li><a href="#home" class="block font-body text-title-md text-accent">Home</a></li>
+        <li><a href="#about" class="block font-body text-title-md text-on-primary">About Us</a></li>
+        <li><a href="#courses" class="block font-body text-title-md text-on-primary">Courses</a></li>
+        <li><a href="#results" class="block font-body text-title-md text-on-primary">Results</a></li>
+        <li><a href="#testimonials" class="block font-body text-title-md text-on-primary">Testimonials</a></li>
+        <li><a href="#contact" class="block font-body text-title-md text-on-primary">Contact</a></li>
+      </ul>
+      <a href="#contact" class="inline-flex w-full items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-body text-label-lg">
+        <span>Join Our Classes</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="bg-surface pt-32 pb-section-lg px-page-margin overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Content (55% -> 7 cols) -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-accent-container text-on-accent-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Your Journey to Fluent English Starts Here</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Speak English with <span class="text-accent-strong">Confidence</span>. Build Your Future.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Improve your English speaking, grammar, vocabulary, and communication skills with practical learning, expert guidance, and confidence-building sessions.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#courses" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-body text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]">
+              <span data-design-text-token="label-lg">Explore Our Courses</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-surface text-on-surface border border-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]">
+              <span data-design-text-token="label-lg">Contact Us</span>
+            </a>
+          </div>
+
+          <!-- Trust Indicators -->
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-accent-strong" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-label-md text-on-surface">Practical English Learning</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-accent-strong" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-label-md text-on-surface">Personal Attention</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-accent-strong" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-label-md text-on-surface">Confidence Building</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual (45% -> 5 cols) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant shadow-[0_16px_40px_rgba(26,26,26,0.10)] bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCywy2vijdFVcE2f0fgHyG5tg53zJgstJfL9rjBm027NIFgVesUfqGHEPggNLrWTQe-AjNEMVQFeDlJDW4TlD6Xj-oG-XyODvLW6HcZqiG8KBPaUe-ruFovJ8zjYugpuB6uPKxGy3h62qNobmfDloxWl4QovJ3dOPkLctjS-ocQjShRu2H_yf_RtOd8PmerfBldkqxusrfvtaJ52tmj9xnELVL7891V81BjpAWPiLzjiUgaHeGqecWl" alt="Friendly English teacher interacting with Indian students in a modern classroom at Prime Academy" class="w-full h-[460px] object-cover">
+          </div>
+
+          <!-- Floating Stat Card 1 -->
+          <div class="absolute -left-6 top-8 bg-surface rounded-md border border-outline-variant px-gutter-md py-3 shadow-[0_12px_28px_rgba(26,26,26,0.12)] flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-lg text-on-surface tabular-nums leading-none">500+</p>
+              <p class="font-body text-label-sm text-on-surface-variant">Students Trained*</p>
+            </div>
+          </div>
+
+          <!-- Floating Stat Card 2 -->
+          <div class="absolute -right-4 bottom-24 bg-primary text-on-primary rounded-md px-gutter-md py-3 shadow-[0_12px_28px_rgba(26,26,26,0.18)] flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-lg text-accent tabular-nums leading-none">95%</p>
+              <p class="font-body text-label-sm text-on-primary">Student Satisfaction*</p>
+            </div>
+          </div>
+
+          <!-- Floating Stat Card 3 -->
+          <div class="mt-gutter-md bg-surface rounded-md border border-outline-variant px-gutter-md py-3 shadow-[0_8px_24px_rgba(26,26,26,0.06)] inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-accent-strong" aria-hidden="true">emoji_events</span>
+            <span class="font-body text-label-md text-on-surface tabular-nums"><strong class="font-headline">50+</strong> Success Stories*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Achievement Statistics Section -->
+    <section class="bg-surface-container py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Learning Today. Achieving Tomorrow.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Trusted by school learners, college students, and working professionals.
+            </p>
+          </div>
+          <p class="font-body text-label-sm text-on-surface-variant">
+            *Illustrative placeholder metrics — editable before publishing
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.05)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-lg text-accent-strong tabular-nums">500+</p>
+              <p class="font-body text-title-md text-on-surface mt-1">Students Trained</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.05)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-lg text-accent-strong tabular-nums">5+</p>
+              <p class="font-body text-title-md text-on-surface mt-1">Years of Teaching Experience</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.05)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">stars</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-lg text-accent-strong tabular-nums">50+</p>
+              <p class="font-body text-title-md text-on-surface mt-1">Student Success Stories</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.05)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">thumb_up</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-lg text-accent-strong tabular-nums">95%</p>
+              <p class="font-body text-title-md text-on-surface mt-1">Student Satisfaction</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Prime Academy -->
+    <section id="about" class="bg-surface py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Photo -->
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-lg overflow-hidden border border-outline-variant shadow-[0_12px_32px_rgba(26,26,26,0.08)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhDv559nx5xBidJCO6vgoagIKjS9m5D99LdCRfEQgto7mq78tgriKnnUYBqcP9FS5Y3BvZl2vkCNpvy4U41iPPWWKmDhNMozilAhnhE6NOpgve6WgKn7f-EKXD5rkg4n1GPXcYqQxM-m3GMlGjor6yISUWS3c16VZkQbFMhAwJWg8rcXMR4CkrAs-NBMYJw2HALU5z1Blo6o6xEz-8FmoEkEEbLZXu3Q82zdXutuQlShJARVhKcw" alt="English mentor guiding students during an interactive speaking workshop" class="w-full h-[440px] object-cover">
+          </div>
+          <div class="absolute bottom-6 left-6 bg-primary text-on-primary rounded-md px-gutter-lg py-gutter-md shadow-[0_12px_28px_rgba(26,26,26,0.22)] flex items-center gap-gutter-md">
+            <span class="font-headline text-headline-md text-accent tabular-nums">5+</span>
+            <span class="font-body text-body-sm text-on-primary">Years of Dedicated<br>English Mentoring*</span>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            More Than English Classes. We Build <span class="text-accent-strong">Confidence</span>.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            At Prime Academy, we believe fluent English is learned by speaking—not by memorizing rules in silence. Our student-focused methodology combines structured grammar clarity with daily real-world conversation practice.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Whether you are preparing for college presentations, job interviews, or everyday professional conversations, every session is designed to replace hesitation with clarity and poise.
+          </p>
+
+          <div class="grid grid-cols-1 gap-gutter-sm w-full">
+            <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">psychology</span>
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface">Learn with Confidence</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Supportive guidance without fear of mistakes.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">forum</span>
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface">Practice with Purpose</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Daily speaking drills and role-play exercises.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">trending_up</span>
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface">Grow with Communication</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Skills that elevate academics and careers.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-body text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]">
+            <span data-design-text-token="label-lg">Know More About Us</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Courses & Learning Programs -->
+    <section id="courses" class="bg-surface-container py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Explore Our Learning Programs
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+              Structured, practical programs tailored for school students, college learners, and working professionals.
+            </p>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-on-surface hover:underline">
+            <span>Request Batch Schedule</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Course 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Beginners &amp; Daily Speakers</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Spoken English</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Improve daily English communication and speaking fluency through guided conversation practice.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Course 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">School &amp; Foundation</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">English Grammar</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Learn grammar fundamentals, sentence formation, tenses, and correct usage with clarity.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Course 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">College &amp; Youth</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Personality Development</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Build self-confidence, body language, presentation skills, and stage presence.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Course 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">groups</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Working Professionals</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Communication Skills</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Improve interpersonal communication, workplace clarity, and professional conversations.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Course 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">spellcheck</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">All Learners</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Vocabulary Building</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Expand your active vocabulary and learn to use expressive words naturally in speech.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Course 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-12 h-12 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">work_outline</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Job Seekers &amp; Graduates</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Interview Preparation</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Develop structured English answers, mock-interview readiness, and calm confidence.</p>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-accent-strong hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Course</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose Prime Academy? (Bento Grid) -->
+    <section class="bg-surface py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Why Students Choose Us
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Every detail of our classroom experience is built to help you speak naturally and consistently.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <!-- Large Feature Card with Photo -->
+          <article class="md:col-span-7 bg-primary text-on-primary rounded-lg overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="w-11 h-11 rounded-DEFAULT bg-accent text-on-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">record_voice_over</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-primary">Practical Learning Approach</h3>
+                <p class="font-body text-body-sm text-on-primary/80">Real-world conversations, role-plays, and daily speaking practice instead of rote memorization.</p>
+              </div>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHzUb5m2iPJXmHEp6AhCGCkoXqNCvoowKxBld3K_HdoChvdF0hqHvlKkjAT_tJSUhWJxJViO1xbMowWY3nTOgafXvNAW-2k4cRBWzmNogzMQIuYk19y9KwCGYy2-QXx97O7FWifDRZO4g5I_5j7phl6hQTiUz4bdDLerlk8Qj8bzzUb0or21RTcoL1VCRtC_3XslWwE1w32aiRc1oQh_TjeQUa_0Upn-2wmTezQfDaZJnaxP_Yc00" alt="Students practicing English speaking together" class="w-full h-full min-h-[220px] object-cover">
+          </article>
+
+          <!-- Accent Card -->
+          <article class="md:col-span-5 bg-accent text-on-accent rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="w-11 h-11 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person_check</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-accent">Individual Attention</h3>
+              <p class="font-body text-body-md text-on-accent">Focused batch sizes ensure every student gets personal feedback and speaking time.</p>
+            </div>
+          </article>
+
+          <!-- Row 2: 3 cards -->
+          <article class="md:col-span-4 bg-surface-container rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">school</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Experienced Teaching Guidance</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Structured mentorship that simplifies grammar and pronunciation.</p>
+          </article>
+
+          <article class="md:col-span-4 bg-accent-container text-on-accent-container rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">mic</span>
+            <h3 class="font-headline text-title-lg">Regular Speaking Practice</h3>
+            <p class="font-body text-body-sm">Dedicated speaking rounds in every class to build natural fluency.</p>
+          </article>
+
+          <article class="md:col-span-4 bg-surface-container rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">groups_2</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Interactive Classroom Sessions</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Group discussions, debates, and presentations that keep learning lively.</p>
+          </article>
+
+          <!-- Row 3: 3 cards -->
+          <article class="md:col-span-4 bg-surface-container rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">bolt</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Confidence Development</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Step-by-step stage and peer speaking to overcome hesitation.</p>
+          </article>
+
+          <article class="md:col-span-4 bg-surface-container rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">menu_book</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Beginner-Friendly Teaching</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Start comfortably from basics with clear, jargon-free explanations.</p>
+          </article>
+
+          <article class="md:col-span-4 bg-primary text-on-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-accent" aria-hidden="true">favorite</span>
+            <h3 class="font-headline text-title-lg text-on-primary">Supportive Learning Environment</h3>
+            <p class="font-body text-body-sm text-on-primary/80">Encouraging peers and mentors who celebrate every milestone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Student Success & Achievements -->
+    <section id="results" class="bg-surface-container py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Our Students. Their Success Stories.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant">
+              From Learning English to Achieving Career Goals — editable demo learner profiles.
+            </p>
+          </div>
+          <div class="px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">format_quote</span>
+            <span class="font-body text-label-md text-on-primary">Every confident speaker starts with a single step.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1QpcNFRCDMgo2DNdpvv_GZIjCvysGRM29c9G37Hl5LSUzyLmMIoUZwXl1koxvbRv34fgKVOAVY9H18w6sf6Ko6yYlzYs3WfpA46uhwdHQxlEx7ywhx0wB-NQrl43xFDEe6dn0P_zMGZPrpmNJ3_SSEeW4kGVK3pM7Wmmn4OeS1dcKJraYKee9W1_0IMLyPvVMFWymFsNYMK_xMLq1KI-PGHYcQj5WuFDlwYaBc1TATmp4" alt="Student profile placeholder" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Ananya Sharma</h3>
+                <p class="font-body text-label-sm text-accent-strong">Spoken English &amp; Personality</p>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-body text-label-sm self-start">
+              Milestone: Led College Seminar in English
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              &#34;I used to hesitate before speaking in class. Daily speaking rounds and feedback helped me present my college project smoothly in front of 80 students.&#34; (Demo profile)
+            </p>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHCwoqXCXrU4ZHjt030gGPqU07Aeqer0qgTlxJ2lnu9vwyF26Sy0nrMfFbrTJMa7e7CHFA5N81MZC5uunXPTSvTw0jdcOVsGVSRdUJWfvroSf-gAOe-mZgUZlcuIHY4fTJ3kOE8yIKyS3a75RQS_mJD3VSI4JpE1ymWK6SkTbFSGQZzmns3UdcVG_EKLRuAG2nmjI-QvhbIBisVFnMc51uM7Ein6hMu4NNx90WtnDy35-N" alt="Student profile placeholder" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Rohan Verma</h3>
+                <p class="font-body text-label-sm text-accent-strong">Communication &amp; Interview Prep</p>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-body text-label-sm self-start">
+              Milestone: Confident Client Meetings
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              &#34;Structured mock interviews and vocabulary practice gave me the clarity I needed to communicate clearly during team discussions at work.&#34; (Demo profile)
+            </p>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuwJLT3ULYjKj6vSFDeVbMCBR6WMzaVOCvPGf9kI5GqXswaCg4WMNMmpZD4z6udZjm0eojmzuSqu9CftSgq2-qz6ccwXrfuYXmzr5hvIhfGQunWmMtttaTS_lt1PR1aZrPusKZbWHnDWhE-ptzeI58UbI6YRReOxT-xNiQJ8g6kLg66WcX4l0DvdOk3sLJlVgcqtmLBQ5iB4K6H-5p0GAfDq7YY3_HqTV_VcZrLqoo9-LD" alt="Student profile placeholder" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Priya Nair</h3>
+                <p class="font-body text-label-sm text-accent-strong">English Grammar &amp; Fluency</p>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-body text-label-sm self-start">
+              Milestone: Fluent Everyday Conversations
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              &#34;Learning sentence formation step-by-step removed my fear of making grammar mistakes when speaking with peers and teachers.&#34; (Demo profile)
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Our Learning Journey -->
+    <section class="bg-surface py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Your Path to Confident English
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            A clear four-step journey from your first assessment to fluent everyday speaking.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg relative">
+          <div class="bg-surface-container rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent font-mono text-mono-md">01</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Understand Your Level</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Assess the student&#39;s current English skills and speaking comfort.</p>
+          </div>
+
+          <div class="bg-surface-container rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent font-mono text-mono-md">02</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Learn the Fundamentals</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Build grammar, practical vocabulary, and clear sentence formation.</p>
+          </div>
+
+          <div class="bg-surface-container rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent font-mono text-mono-md">03</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Practice &amp; Improve</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Participate in speaking exercises, discussions, and interactive activities.</p>
+          </div>
+
+          <div class="bg-primary text-on-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent font-mono text-mono-md">04</span>
+            <h3 class="font-headline text-title-lg text-on-primary">Speak with Confidence</h3>
+            <p class="font-body text-body-md text-on-primary/85">Apply English naturally in real-life conversations and professional situations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Student Testimonials Carousel -->
+    <section id="testimonials" class="bg-surface-container py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              What Our Students Say
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Editable demo testimonials from learners across our batches.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="prev-testimonial" type="button" aria-label="Previous testimonial" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <button id="next-testimonial" type="button" aria-label="Next testimonial" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="testimonial-card bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-0.5 text-accent-strong" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="material-symbols-outlined text-[28px] text-accent-strong" aria-hidden="true">format_quote</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;The classroom atmosphere is so welcoming. Every student gets a turn to speak, and the teacher corrects mistakes gently so you never feel embarrassed.&#34;
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1QpcNFRCDMgo2DNdpvv_GZIjCvysGRM29c9G37Hl5LSUzyLmMIoUZwXl1koxvbRv34fgKVOAVY9H18w6sf6Ko6yYlzYs3WfpA46uhwdHQxlEx7ywhx0wB-NQrl43xFDEe6dn0P_zMGZPrpmNJ3_SSEeW4kGVK3pM7Wmmn4OeS1dcKJraYKee9W1_0IMLyPvVMFWymFsNYMK_xMLq1KI-PGHYcQj5WuFDlwYaBc1TATmp4" alt="Student avatar" class="w-11 h-11 rounded-full object-cover">
+              <div>
+                <p class="font-headline text-title-md text-on-surface">Sneha Kulkarni (Demo)</p>
+                <p class="font-body text-label-sm text-on-surface-variant">Spoken English Batch</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-0.5 text-accent-strong" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="material-symbols-outlined text-[28px] text-accent-strong" aria-hidden="true">format_quote</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;I joined for Interview Preparation and Communication Skills. The mock Q&amp;A sessions helped me structure my thoughts and speak with poise.&#34;
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHCwoqXCXrU4ZHjt030gGPqU07Aeqer0qgTlxJ2lnu9vwyF26Sy0nrMfFbrTJMa7e7CHFA5N81MZC5uunXPTSvTw0jdcOVsGVSRdUJWfvroSf-gAOe-mZgUZlcuIHY4fTJ3kOE8yIKyS3a75RQS_mJD3VSI4JpE1ymWK6SkTbFSGQZzmns3UdcVG_EKLRuAG2nmjI-QvhbIBisVFnMc51uM7Ein6hMu4NNx90WtnDy35-N" alt="Student avatar" class="w-11 h-11 rounded-full object-cover">
+              <div>
+                <p class="font-headline text-title-md text-on-surface">Aditya Joshi (Demo)</p>
+                <p class="font-body text-label-sm text-on-surface-variant">Interview Preparation</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card bg-surface rounded-md border border-outline-variant p-gutter-lg shadow-[0_8px_24px_rgba(26,26,26,0.06)] flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-0.5 text-accent-strong" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <span class="material-symbols-outlined text-[28px] text-accent-strong" aria-hidden="true">format_quote</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;As a parent, I noticed a clear improvement in my son&#39;s vocabulary and confidence during school discussions within just a few weeks.&#34;
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuwJLT3ULYjKj6vSFDeVbMCBR6WMzaVOCvPGf9kI5GqXswaCg4WMNMmpZD4z6udZjm0eojmzuSqu9CftSgq2-qz6ccwXrfuYXmzr5hvIhfGQunWmMtttaTS_lt1PR1aZrPusKZbWHnDWhE-ptzeI58UbI6YRReOxT-xNiQJ8g6kLg66WcX4l0DvdOk3sLJlVgcqtmLBQ5iB4K6H-5p0GAfDq7YY3_HqTV_VcZrLqoo9-LD" alt="Student avatar" class="w-11 h-11 rounded-full object-cover">
+              <div>
+                <p class="font-headline text-title-md text-on-surface">Meera Deshmukh (Demo)</p>
+                <p class="font-body text-label-sm text-on-surface-variant">Grammar &amp; Vocabulary</p>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Gallery / Classroom Experience -->
+    <section class="bg-surface py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Learning Happens Here
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Inside our interactive classrooms—group discussions, presentations, and everyday speaking practice.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-5 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJWuaVFfDHRKcQ8qiAd73mNJQQtXL5bCT00Rj719hKWmekdSXlVISw3O4_fmc11K1TB0N0lKwnvbnFHm-W4tIfCHxN0LUjs-ouSKJaL90V8FrWfvZZYsnSd4uk4WBed0nWIdRLnlyv-NfOmtsoJUpxsLb3PJhBIEjr8gmNByyeTRe5hq_kL2Ri3NLaoms3159x9oOqBDIsdgBvkIJffx6aqJwwaLN7pd3ll4QI6sVsdE4NAxQWi3yuqXyhSQ" alt="Group discussion session in English" class="w-full h-72 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+          <div class="md:col-span-3 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeNkg9zUBVebK0nsQZdBfroNVvnHpomVGvHDvjp-ZN_LlfY38xJ3O3kh4QAkhrwB4Y2Z-0Tky5g3uVz0-ZymTUUNOXxK3Fh-uPQqgM_ND-TPeDuEX8HaXoXajOVmCBHwiX2DP0snMDUdveBYd0Zl22oCJKQcYka1u_VT4iMn7l6PP264Zk64CleaoHpKckXd86Sh6w3DVBscPfk_Ph5kCcGrk2RtGE3wDB6j9hfk4t4xe2iK7kMqyGBj4gpQU" alt="Student delivering a confident English presentation" class="w-full h-72 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+          <div class="md:col-span-4 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMPsKcdusc-puYcWn45fC4DAaw4ONuSu-znGUc8ff6LKWxSxUP57m-gK1UvfMLCeCP7nDcMSugeD3lxbf5MyWPEYnMvG1-1jvWTB8e2_UWBZCmx6bJPZmrBpCZdts5fcVg5yrkI2PGeP8s8H9G5ObEgm6YP2xT3JohezVkdUEj4byPTH1n3tu8L6kuKo05gv8sQ9eIZgxgYJqqNZSy8DXuaD-MxPXDISBbKZGdeF0aKd2eIqSmoaW5q5E" alt="Interactive vocabulary workshop" class="w-full h-72 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+          <div class="md:col-span-4 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCywy2vijdFVcE2f0fgHyG5tg53zJgstJfL9rjBm027NIFgVesUfqGHEPggNLrWTQe-AjNEMVQFeDlJDW4TlD6Xj-oG-XyODvLW6HcZqiG8KBPaUe-ruFovJ8zjYugpuB6uPKxGy3h62qNobmfDloxWl4QovJ3dOPkLctjS-ocQjShRu2H_yf_RtOd8PmerfBldkqxusrfvtaJ52tmj9xnELVL7891V81BjpAWPiLzjiUgaHeGqecWl" alt="Classroom teaching and mentoring" class="w-full h-64 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+          <div class="md:col-span-4 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHzUb5m2iPJXmHEp6AhCGCkoXqNCvoowKxBld3K_HdoChvdF0hqHvlKkjAT_tJSUhWJxJViO1xbMowWY3nTOgafXvNAW-2k4cRBWzmNogzMQIuYk19y9KwCGYy2-QXx97O7FWifDRZO4g5I_5j7phl6hQTiUz4bdDLerlk8Qj8bzzUb0or21RTcoL1VCRtC_3XslWwE1w32aiRc1oQh_TjeQUa_0Upn-2wmTezQfDaZJnaxP_Yc00" alt="Pair speaking practice" class="w-full h-64 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+          <div class="md:col-span-4 rounded-md overflow-hidden border border-outline-variant group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhDv559nx5xBidJCO6vgoagIKjS9m5D99LdCRfEQgto7mq78tgriKnnUYBqcP9FS5Y3BvZl2vkCNpvy4U41iPPWWKmDhNMozilAhnhE6NOpgve6WgKn7f-EKXD5rkg4n1GPXcYqQxM-m3GMlGjor6yISUWS3c16VZkQbFMhAwJWg8rcXMR4CkrAs-NBMYJw2HALU5z1Blo6o6xEz-8FmoEkEEbLZXu3Q82zdXutuQlShJARVhKcw" alt="Small group classroom interaction" class="w-full h-64 object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ Section -->
+    <section class="bg-surface-container py-section-lg px-page-margin">
+      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="text-center flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Frequently Asked Questions
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Clear answers for students, parents, and working professionals.
+          </p>
+        </div>
+
+        <!-- COMPONENT: accordion-group -->
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg" open>
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Who can join Prime Academy?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">School students, college learners, job seekers, homemakers, and working professionals who want to build fluency, grammar accuracy, and speaking confidence.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Do you offer beginner-level English classes?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Yes. We assess your current level first and place you in a beginner-friendly batch that starts from basic sentence formation and everyday vocabulary.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Will I get opportunities for daily speaking practice?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Yes. Every class includes dedicated speaking practice, pair dialogues, group discussions, and short presentations so you practice speaking daily.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">How long does it take to improve English speaking?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Progress depends on your starting level and regular practice. Most learners notice greater comfort and fluency within 8 to 12 weeks of consistent attendance.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Do you provide personality development sessions?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Yes. Our Personality Development module covers body language, stage confidence, interview etiquette, and effective presentation skills.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">How can I enroll in a course?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Fill out the Admission Enquiry form below or message us on WhatsApp to book a quick level assessment and choose a convenient batch timing.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Where is the institute located?</span>
+              <span class="material-symbols-outlined text-[22px] text-accent-strong transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Our institute address and Google Maps location placeholder are listed in the Contact section below (editable with your exact city and landmark).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact & Admission Enquiry Section -->
+    <section id="contact" class="bg-surface py-section-lg px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Ready to Speak English with <span class="text-accent-strong">Confidence</span>?
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Take the first step towards better communication. Connect with us and explore the right learning program for you.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-[22px] text-primary mt-0.5" aria-hidden="true">call</span>
+              <div>
+                <p class="font-body text-label-md text-on-surface">Phone Number</p>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums">+91 98765 43210 (Placeholder)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-[22px] text-primary mt-0.5" aria-hidden="true">mail</span>
+              <div>
+                <p class="font-body text-label-md text-on-surface">Email Address</p>
+                <p class="font-body text-body-md text-on-surface-variant">admissions@khandelwalenglishhub.com</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-[22px] text-primary mt-0.5" aria-hidden="true">location_on</span>
+              <div>
+                <p class="font-body text-label-md text-on-surface">Institute Address</p>
+                <p class="font-body text-body-md text-on-surface-variant">2nd Floor, Vidya Complex, Main Station Road (Address Placeholder)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google Maps Location Placeholder -->
+          <div class="rounded-md border border-outline-variant bg-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">map</span>
+              <div>
+                <p class="font-headline text-title-md text-on-surface">Google Maps Location</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Embed map pin before launch</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant font-body text-label-sm">Map Placeholder</span>
+          </div>
+
+          <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">chat</span>
+            <span>Chat With Us on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Right Enquiry Form -->
+        <div class="lg:col-span-7 bg-surface-container rounded-lg border border-outline-variant p-gutter-xl shadow-[0_12px_32px_rgba(26,26,26,0.06)]">
+          <h3 class="font-headline text-headline-md text-on-surface mb-gutter-md">Admission Enquiry Form</h3>
+          <form id="enquiry-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Student Name</span>
+              <input type="text" required placeholder="Enter your full name" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-accent focus:ring-2 focus:ring-accent/20">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Mobile Number</span>
+              <input type="tel" required inputmode="numeric" placeholder="+91 98XXX XXXXX" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-accent focus:ring-2 focus:ring-accent/20">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+              <input type="email" required inputmode="email" placeholder="you@email.com" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-accent focus:ring-2 focus:ring-accent/20">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface">Course Interested In</span>
+              <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option>Spoken English</option>
+                <option>English Grammar</option>
+                <option>Personality Development</option>
+                <option>Communication Skills</option>
+                <option>Vocabulary Building</option>
+                <option>Interview Preparation</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface">Current English Level</span>
+              <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span class="font-body text-label-md text-on-surface">Message</span>
+              <textarea rows="3" placeholder="Tell us your learning goals or preferred batch timing..." class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
+            </label>
+
+            <div class="sm:col-span-2 pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-body text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Enquire Now</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+              <p id="form-status" class="hidden font-body text-label-md text-success">Thank you! Your enquiry has been recorded (demo preview).</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="bg-primary text-on-primary pt-section-lg pb-gutter-xl px-page-margin">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-secondary">
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <div>
+              <span class="font-headline text-title-lg text-on-primary block">Prime Academy</span>
+              <span class="font-body text-label-sm text-accent">Learn. Grow. Succeed.</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-on-primary/80 max-w-xs">
+            A modern English-speaking, grammar, communication, and personality development academy helping learners speak with confidence.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-accent">Quick Links</h4>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-primary/80">
+            <li><a href="#home" class="hover:text-accent">Home</a></li>
+            <li><a href="#about" class="hover:text-accent">About Us</a></li>
+            <li><a href="#courses" class="hover:text-accent">Courses</a></li>
+            <li><a href="#results" class="hover:text-accent">Results</a></li>
+            <li><a href="#testimonials" class="hover:text-accent">Testimonials</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-accent">Courses</h4>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-primary/80">
+            <li><a href="#courses" class="hover:text-accent">Spoken English</a></li>
+            <li><a href="#courses" class="hover:text-accent">English Grammar</a></li>
+            <li><a href="#courses" class="hover:text-accent">Personality Development</a></li>
+            <li><a href="#courses" class="hover:text-accent">Communication Skills</a></li>
+            <li><a href="#courses" class="hover:text-accent">Interview Preparation</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-accent">Contact</h4>
+          <p class="font-body text-body-sm text-on-primary/80">+91 98765 43210 (Placeholder)</p>
+          <p class="font-body text-body-sm text-on-primary/80">admissions@khandelwalenglishhub.com</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#contact" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            </a>
+            <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-label-sm text-on-primary/70">
+        <p>© 2026 Prime Academy. All rights reserved.</p>
+        <a href="#contact" class="hover:text-accent">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var nav = document.getElementById('floating-nav');
+      window.addEventListener('scroll', function () {
+        if (!nav) return;
+        if (window.scrollY > 40) {
+          nav.classList.add('scale-[0.98]');
+        } else {
+          nav.classList.remove('scale-[0.98]');
+        }
+      });
+
+      var form = document.getElementById('enquiry-form');
+      var status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.classList.remove('hidden');
+        });
+      }
+
+      var grid = document.getElementById('testimonial-grid');
+      var prevBtn = document.getElementById('prev-testimonial');
+      var nextBtn = document.getElementById('next-testimonial');
+      if (grid && prevBtn && nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (grid.firstElementChild) grid.appendChild(grid.firstElementChild);
+        });
+        prevBtn.addEventListener('click', function () {
+          if (grid.lastElementChild) grid.insertBefore(grid.lastElementChild, grid.firstElementChild);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
